@@ -319,6 +319,27 @@ Disallows public and private functions with the same name
 
 https://github.com/christopheradams/elixir_style_guide#private-functions-with-same-name-as-public
 
+---
+
+#### `CredoContrib.Check.SingleClauseKeywordDef`
+
+Disallows `def …, do:` syntax for single-clause functions
+
+```elixir
+## GOOD
+
+def start_link(opts) do
+  GenServer.start_link(__MODULE__, opts)
+end
+
+def empty?([]), do: true
+def empty?(_list), do: false
+
+## BAD
+
+def start_link(opts), do: GenServer.start_link(__MODULE__, opts)
+```
+
 ## Removed Checks
 
 These checks have been removed in favor of checks provided by Credo or other Credo check libraries:
