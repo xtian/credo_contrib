@@ -14,6 +14,7 @@
         {CredoContrib.Check.ModuleAlias},
         {CredoContrib.Check.MultilineCallbackReturn},
         {CredoContrib.Check.MultilineCaseSubject},
+        {CredoContrib.Check.MultilineKeywordBlock},
         {CredoContrib.Check.PublicPrivateFunctionName}
       ]
     }

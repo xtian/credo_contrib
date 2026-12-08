@@ -287,6 +287,32 @@ end
 
 ---
 
+#### `CredoContrib.Check.MultilineKeywordBlock`
+
+Disallows `if`/`unless` keyword forms that span several lines and function definitions that start
+a line with `do:`
+
+```elixir
+## GOOD
+
+if valid? do
+  save(changeset)
+else
+  {:error, changeset}
+end
+
+## BAD
+
+if valid?,
+  do: save(changeset),
+  else: {:error, changeset}
+
+def name(%{first: first, last: last}),
+  do: "#{first} #{last}"
+```
+
+---
+
 #### `CredoContrib.Check.PublicPrivateFunctionName`
 
 Disallows public and private functions with the same name
