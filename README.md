@@ -123,32 +123,6 @@ end
 
 ---
 
-#### `CredoContrib.Check.EmptyTestBlock`
-
-Disallows usage of [ExUnit.Case.test/3][test-3] with an empty body.
-
-For unimplemented tests, use [ExUnit.Case.test/1][test-1] and set `ExUnit.start(except: [:not_implemented])`
-
-```elixir
-## GOOD
-
-test "something not implemented"
-
-test "something implemented" do
-  assert 1 + 1 == 2
-end
-
-## BAD
-
-test "something not implemented" do
-end
-```
-
-[test-1]: https://hexdocs.pm/ex_unit/ExUnit.Case.html#test/1
-[test-3]: https://hexdocs.pm/ex_unit/ExUnit.Case.html#test/3
-
----
-
 #### `CredoContrib.Check.FunctionBlockSyntax`
 
 Disallows mixing of `def …, do:` syntax with multiple `def … do … end`-style
@@ -179,31 +153,23 @@ https://github.com/christopheradams/elixir_style_guide#module-pseudo-variable
 
 ---
 
-#### `CredoContrib.Check.ModuleDirectivesOrder`
-
-Enforces consistent ordering for module attributes and directives.
-
-https://github.com/christopheradams/elixir_style_guide#module-attribute-ordering
-
----
-
 #### `CredoContrib.Check.PublicPrivateFunctionName`
 
 Disallows public and private functions with the same name
 
 https://github.com/christopheradams/elixir_style_guide#private-functions-with-same-name-as-public
 
----
+## Removed Checks
 
-#### `CredoContrib.Check.SingleFunctionPipe`
+These checks have been removed in favor of checks provided by Credo or other Credo check libraries:
 
-Disallows usage of the pipe operator with a single function call
+* `CredoContrib.Check.EmptyTestBlock`: use [`Jump.CredoChecks.TestHasNoAssertions`][test-has-no-assertions]
+* `CredoContrib.Check.ModuleDirectivesOrder`: use [`Credo.Check.Readability.StrictModuleLayout`][strict-module-layout]
+* `CredoContrib.Check.SingleFunctionPipe`: use [`Credo.Check.Readability.SinglePipe`][single-pipe]
 
-https://github.com/christopheradams/elixir_style_guide#avoid-single-pipelines
-
-#### Options
-
-* `ignored_locals`: Keyword list of names and arities of local functions to ignore. E.g., `[expect: 3, stub: 3]`
+[test-has-no-assertions]: https://hexdocs.pm/jump_credo_checks/Jump.CredoChecks.TestHasNoAssertions.html
+[strict-module-layout]: https://hexdocs.pm/credo/Credo.Check.Readability.StrictModuleLayout.html
+[single-pipe]: https://hexdocs.pm/credo/Credo.Check.Readability.SinglePipe.html
 
 ## Development
 
