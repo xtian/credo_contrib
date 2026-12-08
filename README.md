@@ -207,16 +207,9 @@ https://github.com/christopheradams/elixir_style_guide#avoid-single-pipelines
 
 ## Development
 
-### Setup
-
-```
-bin/setup
-```
-
-### Running the tests
-
-```
-bin/test
+```sh
+nix develop -c mix deps.get
+nix develop -c mix ci
 ```
 
 ## License
