@@ -7,6 +7,7 @@
         {CredoContrib.Check.CaseNilFallback},
         {CredoContrib.Check.CaseOnNilBinding},
         {CredoContrib.Check.DocWhitespace},
+        {CredoContrib.Check.EctoKeywordWhere},
         {CredoContrib.Check.EmptyDocString},
         {CredoContrib.Check.FunctionBlockSyntax},
         {CredoContrib.Check.FunctionNameUnderscorePrefix},

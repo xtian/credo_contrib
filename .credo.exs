@@ -36,6 +36,7 @@
         {CredoContrib.Check.CaseNilFallback, []},
         {CredoContrib.Check.CaseOnNilBinding, []},
         {CredoContrib.Check.DocWhitespace, []},
+        {CredoContrib.Check.EctoKeywordWhere, []},
         {CredoContrib.Check.EmptyDocString, []},
         {CredoContrib.Check.FunctionNameUnderscorePrefix, []},
         {CredoContrib.Check.ModuleAlias, []},

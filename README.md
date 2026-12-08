@@ -157,6 +157,24 @@ end
 
 ---
 
+#### `CredoContrib.Check.EctoKeywordWhere`
+
+Prefers the keyword-list form of Ecto `where`/`having` over explicit-binding equality checks
+
+```elixir
+## GOOD
+
+User
+|> where(account_id: ^account_id)
+
+## BAD
+
+User
+|> where([u], u.account_id == ^account_id)
+```
+
+---
+
 #### `CredoContrib.Check.EmptyDocString`
 
 Disallows `@doc` strings that do not contain any text.
