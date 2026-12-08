@@ -70,6 +70,28 @@ order (e.g. `start_link`, `init`, `handle_continue`, public API, then `handle_*`
 
 ---
 
+#### `CredoContrib.Check.CaseNilFallback`
+
+Disallows a `case` with an unused pattern match and a `_ -> nil` catch-all in favor of
+`if match?(pattern, expr)`
+
+```elixir
+## GOOD
+
+if match?({:allow, _}, authorize(user, action)) do
+  run(action)
+end
+
+## BAD
+
+case authorize(user, action) do
+  {:allow, _} -> run(action)
+  _ -> nil
+end
+```
+
+---
+
 #### `CredoContrib.Check.DocWhitespace`
 
 Disallows extraneous whitespace in documentation strings:
