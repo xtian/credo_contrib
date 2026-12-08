@@ -41,6 +41,7 @@
         {CredoContrib.Check.FunctionNameUnderscorePrefix, []},
         {CredoContrib.Check.ModuleAlias, []},
         {CredoContrib.Check.MultilineCallbackReturn, []},
+        {CredoContrib.Check.MultilineCaseSubject, []},
         {CredoContrib.Check.PublicPrivateFunctionName, []},
         {ExSlop.Check.Readability.NarratorDoc, []},
         {Jump.CredoChecks.AssertElementSelectorCanNeverFail, []},

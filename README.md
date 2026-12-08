@@ -262,6 +262,31 @@ end
 
 ---
 
+#### `CredoContrib.Check.MultilineCaseSubject`
+
+Disallows a multi-line expression between `case` and `do`
+
+```elixir
+## GOOD
+
+user = Repo.get_by(User, email: email, confirmed: true)
+
+case user do
+  …
+end
+
+## BAD
+
+case Repo.get_by(User,
+       email: email,
+       confirmed: true
+     ) do
+  …
+end
+```
+
+---
+
 #### `CredoContrib.Check.PublicPrivateFunctionName`
 
 Disallows public and private functions with the same name
