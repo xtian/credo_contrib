@@ -17,7 +17,8 @@
         {CredoContrib.Check.MultilineKeywordBlock},
         {CredoContrib.Check.PublicPrivateFunctionName},
         {CredoContrib.Check.SingleClauseKeywordDef},
-        {CredoContrib.Check.UnsortedCallbackClauses}
+        {CredoContrib.Check.UnsortedCallbackClauses},
+        {CredoContrib.Check.WithBareVariableMatch}
       ]
     }
   ]

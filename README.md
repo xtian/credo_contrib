@@ -365,6 +365,28 @@ def handle_event("delete", params, socket), do: …
 * `functions` (default: `[:handle_call, :handle_event, :handle_info]`): Callbacks whose clauses
   must be sorted
 
+---
+
+#### `CredoContrib.Check.WithBareVariableMatch`
+
+Disallows a bare variable on the left of `<-` in `with`, which always matches
+
+```elixir
+## GOOD
+
+with {:ok, user} <- fetch_user(id),
+     name = display_name(user) do
+  …
+end
+
+## BAD
+
+with {:ok, user} <- fetch_user(id),
+     name <- display_name(user) do
+  …
+end
+```
+
 ## Removed Checks
 
 These checks have been removed in favor of checks provided by Credo or other Credo check libraries:
