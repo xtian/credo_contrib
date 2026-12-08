@@ -92,6 +92,29 @@ end
 
 ---
 
+#### `CredoContrib.Check.CaseOnNilBinding`
+
+Disallows a `case` that only distinguishes `nil` from a bound value in favor of `if` with a match
+
+```elixir
+## GOOD
+
+if id = Map.get(params, "id") do
+  load(id)
+else
+  :none
+end
+
+## BAD
+
+case Map.get(params, "id") do
+  nil -> :none
+  id -> load(id)
+end
+```
+
+---
+
 #### `CredoContrib.Check.DocWhitespace`
 
 Disallows extraneous whitespace in documentation strings:

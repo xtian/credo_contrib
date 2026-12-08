@@ -34,6 +34,7 @@
         {Credo.Check.Warning.UnsafeToAtom, []},
         {CredoContrib.Check.CallbackOrder, []},
         {CredoContrib.Check.CaseNilFallback, []},
+        {CredoContrib.Check.CaseOnNilBinding, []},
         {CredoContrib.Check.DocWhitespace, []},
         {CredoContrib.Check.EmptyDocString, []},
         {CredoContrib.Check.FunctionNameUnderscorePrefix, []},
