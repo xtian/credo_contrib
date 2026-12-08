@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0
+
+* Require credo ~> 1.7 and Elixir ~> 1.18
+* Add Check.CallbackOrder
+* Add Check.CaseOnNilBinding
+* Add Check.MultilineCallbackReturn
+* Add Check.MultilineCaseSubject
+* Add Check.MultilineKeywordBlock
+* Add Check.SingleClauseKeywordDef
+* Add Check.UnsortedCallbackClauses
+* Add Check.WithBareVariableMatch
+* Remove Check.EmptyTestBlock in favor of `Jump.CredoChecks.TestHasNoAssertions`
+* Remove Check.ModuleDirectivesOrder in favor of `Credo.Check.Readability.StrictModuleLayout`
+* Remove Check.SingleFunctionPipe in favor of `Credo.Check.Readability.SinglePipe`
+
 ## 0.2.0
 
 * Add `CredoContrib` plugin which adds all checks from this package to your configuration

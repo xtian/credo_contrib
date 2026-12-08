@@ -16,7 +16,7 @@ Add `credo_contrib` to the list of dependencies in your `mix.exs`:
 ```elixir
 def deps do
   [
-    {:credo_contrib, "~> 0.2.0", only: [:dev, :test], runtime: false}
+    {:credo_contrib, "~> 0.3.0", only: [:dev, :test], runtime: false}
   ]
 end
 ```
