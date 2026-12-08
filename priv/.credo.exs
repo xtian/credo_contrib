@@ -3,6 +3,7 @@
     %{
       name: "default",
       checks: [
+        {CredoContrib.Check.CallbackOrder},
         {CredoContrib.Check.DocWhitespace},
         {CredoContrib.Check.EmptyDocString},
         {CredoContrib.Check.FunctionBlockSyntax},

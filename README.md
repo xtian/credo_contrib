@@ -56,6 +56,20 @@ Or add the desired checks individually:
 
 ## Available Checks
 
+#### `CredoContrib.Check.CallbackOrder`
+
+Requires callbacks in GenServer, LiveView, and Mob screen modules to appear in a conventional
+order (e.g. `start_link`, `init`, `handle_continue`, public API, then `handle_*` in a GenServer)
+
+#### Options
+
+* `genserver_modules` (default: `[GenServer]`): Modules whose `use` marks a GenServer
+* `live_view_modules` (default: `[Phoenix.LiveView]`): Modules whose `use` marks a LiveView
+  (`use SomeWeb, :*live_view` is also detected)
+* `screen_modules` (default: `[Mob.Screen]`): Modules whose `use` marks a Mob screen
+
+---
+
 #### `CredoContrib.Check.DocWhitespace`
 
 Disallows extraneous whitespace in documentation strings:
