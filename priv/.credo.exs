@@ -12,6 +12,7 @@
         {CredoContrib.Check.FunctionBlockSyntax},
         {CredoContrib.Check.FunctionNameUnderscorePrefix},
         {CredoContrib.Check.ModuleAlias},
+        {CredoContrib.Check.MultilineCallbackReturn},
         {CredoContrib.Check.PublicPrivateFunctionName}
       ]
     }

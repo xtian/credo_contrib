@@ -230,6 +230,38 @@ https://github.com/christopheradams/elixir_style_guide#module-pseudo-variable
 
 ---
 
+#### `CredoContrib.Check.MultilineCallbackReturn`
+
+Disallows wrapping a multi-line expression inside a callback's return tuple
+
+```elixir
+## GOOD
+
+def handle_event("save", params, socket) do
+  socket = assign(socket, form: to_form(params), saved?: true)
+  {:noreply, socket}
+end
+
+## BAD
+
+def handle_event("save", params, socket) do
+  {:noreply,
+   assign(socket,
+     form: to_form(params),
+     saved?: true
+   )}
+end
+```
+
+#### Options
+
+* `callbacks`: Names of the callback functions whose returns are checked (default: common
+  GenServer, LiveView, and LiveComponent callbacks)
+* `tags` (default: `[:cont, :halt, :noreply, :ok, :reply, :stop]`): Leading atoms of the return
+  tuples that are checked
+
+---
+
 #### `CredoContrib.Check.PublicPrivateFunctionName`
 
 Disallows public and private functions with the same name

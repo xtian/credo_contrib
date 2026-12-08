@@ -40,6 +40,7 @@
         {CredoContrib.Check.EmptyDocString, []},
         {CredoContrib.Check.FunctionNameUnderscorePrefix, []},
         {CredoContrib.Check.ModuleAlias, []},
+        {CredoContrib.Check.MultilineCallbackReturn, []},
         {CredoContrib.Check.PublicPrivateFunctionName, []},
         {ExSlop.Check.Readability.NarratorDoc, []},
         {Jump.CredoChecks.AssertElementSelectorCanNeverFail, []},
