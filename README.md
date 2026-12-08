@@ -340,6 +340,31 @@ def empty?(_list), do: false
 def start_link(opts), do: GenServer.start_link(__MODULE__, opts)
 ```
 
+---
+
+#### `CredoContrib.Check.UnsortedCallbackClauses`
+
+Requires clauses of message-handling callbacks to be sorted by the leading literal of the message
+they match. A clause without such a literal (e.g. a catch-all) splits the clauses into separately
+sorted groups.
+
+```elixir
+## GOOD
+
+def handle_event("delete", params, socket), do: …
+def handle_event("save", params, socket), do: …
+
+## BAD
+
+def handle_event("save", params, socket), do: …
+def handle_event("delete", params, socket), do: …
+```
+
+#### Options
+
+* `functions` (default: `[:handle_call, :handle_event, :handle_info]`): Callbacks whose clauses
+  must be sorted
+
 ## Removed Checks
 
 These checks have been removed in favor of checks provided by Credo or other Credo check libraries:

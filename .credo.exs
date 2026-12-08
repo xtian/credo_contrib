@@ -45,6 +45,7 @@
         {CredoContrib.Check.MultilineKeywordBlock, []},
         {CredoContrib.Check.PublicPrivateFunctionName, []},
         {CredoContrib.Check.SingleClauseKeywordDef, []},
+        {CredoContrib.Check.UnsortedCallbackClauses, []},
         {ExSlop.Check.Readability.NarratorDoc, []},
         {Jump.CredoChecks.AssertElementSelectorCanNeverFail, []},
         {Jump.CredoChecks.AssertReceiveTimeout,
