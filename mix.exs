@@ -8,7 +8,7 @@ defmodule CredoContrib.MixProject do
     [
       app: :credo_contrib,
       version: @version,
-      elixir: "~> 1.6",
+      elixir: "~> 1.18",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
       deps: deps(),
@@ -42,7 +42,7 @@ defmodule CredoContrib.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:credo, "~> 1.0"},
+      {:credo, "~> 1.7"},
       {:ex_doc, "~> 0.40", only: :dev}
     ]
   end

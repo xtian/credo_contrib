@@ -5,11 +5,10 @@ defmodule CredoContrib.Check.EmptyDocString do
   Use `@doc false` if a macro or function will not be documented.
   """
 
-  @explanation [
-    check: @moduledoc
-  ]
-
-  use Credo.Check, base_priority: :high, category: :readability
+  use Credo.Check,
+    base_priority: :high,
+    category: :readability,
+    explanations: [check: @moduledoc]
 
   def run(source_file, params \\ []) do
     issue_meta = IssueMeta.for(source_file, params)

@@ -1,12 +1,15 @@
 defmodule CredoContrib do
-  @moduledoc false
+  @moduledoc """
+  Credo plugin that registers the default `CredoContrib` checks.
+  """
 
   alias Credo.Plugin
 
-  @config_file :code.priv_dir(:credo_contrib)
-               |> Path.join(".credo.exs")
-               |> File.read!()
+  @config_path Path.join([__DIR__, "..", "priv", ".credo.exs"])
+  @external_resource @config_path
+  @config_file File.read!(@config_path)
 
+  @doc false
   def init(exec) do
     Plugin.register_default_config(exec, @config_file)
   end

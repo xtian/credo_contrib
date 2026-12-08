@@ -5,11 +5,10 @@ defmodule CredoContrib.Check.PublicPrivateFunctionName do
   https://github.com/christopheradams/elixir_style_guide#private-functions-with-same-name-as-public
   """
 
-  @explanation [
-    check: @moduledoc
-  ]
-
-  use Credo.Check, base_priority: :high, category: :readability
+  use Credo.Check,
+    base_priority: :high,
+    category: :readability,
+    explanations: [check: @moduledoc]
 
   def run(source_file, params \\ []) do
     issue_meta = IssueMeta.for(source_file, params)

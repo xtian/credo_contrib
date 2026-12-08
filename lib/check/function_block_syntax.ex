@@ -5,21 +5,21 @@ defmodule CredoContrib.Check.FunctionBlockSyntax do
   https://github.com/christopheradams/elixir_style_guide#multiple-function-defs
   """
 
-  @explanation [
-    check: @moduledoc,
-    params: [
-      allow_single_kw_defs:
-        "Set to `false` to only allow `def …, do:` syntax for functions with multiple heads"
+  use Credo.Check,
+    base_priority: :high,
+    category: :readability,
+    param_defaults: [allow_single_kw_defs: true],
+    explanations: [
+      check: @moduledoc,
+      params: [
+        allow_single_kw_defs:
+          "Set to `false` to only allow `def …, do:` syntax for functions with multiple heads"
+      ]
     ]
-  ]
-
-  @default_params [allow_single_kw_defs: true]
-
-  use Credo.Check, base_priority: :high, category: :readability
 
   def run(source_file, params \\ []) do
     issue_meta = IssueMeta.for(source_file, params)
-    allow_single_kw_defs? = Params.get(params, :allow_single_kw_defs, @default_params)
+    allow_single_kw_defs? = Params.get(params, :allow_single_kw_defs, __MODULE__)
 
     source_file
     |> Credo.Code.to_tokens()

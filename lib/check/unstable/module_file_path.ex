@@ -3,11 +3,10 @@ defmodule CredoContrib.Check.Unstable.ModuleFilePath do
   A module's name should match its file path
   """
 
-  @explanation [
-    check: @moduledoc
-  ]
-
-  use Credo.Check, base_priority: :high, category: :readability
+  use Credo.Check,
+    base_priority: :high,
+    category: :readability,
+    explanations: [check: @moduledoc]
 
   def run(%SourceFile{filename: filename} = source_file, params \\ []) do
     issue_meta = IssueMeta.for(source_file, params)
@@ -33,7 +32,7 @@ defmodule CredoContrib.Check.Unstable.ModuleFilePath do
     if String.ends_with?(filename, "mix.exs") do
       {:error, :mixfile}
     else
-      name = name_parts |> Enum.map(&Atom.to_string/1) |> Enum.join(".")
+      name = Enum.map_join(name_parts, ".", &Atom.to_string/1)
       {:ok, meta, name}
     end
   end

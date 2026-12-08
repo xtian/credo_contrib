@@ -58,7 +58,7 @@ Or add the desired checks individually:
 
 #### `CredoContrib.Check.DocWhitespace`
 
-Disallows extranneous whitespace in documentation strings:
+Disallows extraneous whitespace in documentation strings:
 
 ```elixir
 ## GOOD

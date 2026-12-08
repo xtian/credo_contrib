@@ -5,11 +5,10 @@ defmodule CredoContrib.Check.ModuleAlias do
   https://github.com/christopheradams/elixir_style_guide#module-pseudo-variable
   """
 
-  @explanation [
-    check: @moduledoc
-  ]
-
-  use Credo.Check, base_priority: :high, category: :readability
+  use Credo.Check,
+    base_priority: :high,
+    category: :readability,
+    explanations: [check: @moduledoc]
 
   def run(source_file, params \\ []) do
     issue_meta = IssueMeta.for(source_file, params)

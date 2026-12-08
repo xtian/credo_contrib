@@ -3,11 +3,10 @@ defmodule CredoContrib.Check.FunctionNameUnderscorePrefix do
   Function names should not be prefixed with underscores. Consider using do_<name> instead.
   """
 
-  @explanation [
-    check: @moduledoc
-  ]
-
-  use Credo.Check, base_priority: :high, category: :readability
+  use Credo.Check,
+    base_priority: :high,
+    category: :readability,
+    explanations: [check: @moduledoc]
 
   def run(source_file, params \\ []) do
     issue_meta = IssueMeta.for(source_file, params)

@@ -20,7 +20,7 @@ defmodule CredoContrib.CheckUtils do
   def assert_issue(source_file, check \\ nil, params \\ [], callback \\ nil) do
     issues = issues_for(source_file, check, create_config(), params)
 
-    Assertions.refute(Enum.empty?(issues), "There should be one issue, got none.")
+    if issues == [], do: Assertions.flunk("There should be one issue, got none.")
 
     Assertions.assert(
       Enum.count(issues) == 1,
@@ -45,7 +45,7 @@ defmodule CredoContrib.CheckUtils do
   def assert_issues(source_file, check \\ nil, params \\ [], callback \\ nil) do
     issues = issues_for(source_file, check, create_config(), params)
 
-    Assertions.assert(Enum.count(issues) > 0, "There should be multiple issues, got none.")
+    Assertions.assert(not Enum.empty?(issues), "There should be multiple issues, got none.")
 
     Assertions.assert(
       Enum.count(issues) > 1,
@@ -107,7 +107,7 @@ defmodule CredoContrib.CheckUtils do
   defp issues_for(source_files, check, _exec, params) when is_list(source_files) do
     exec = create_config()
 
-    if check.run_on_all? do
+    if check.run_on_all?() do
       :ok = check.run(source_files, exec, params)
 
       source_files
@@ -128,9 +128,6 @@ defmodule CredoContrib.CheckUtils do
   end
 
   defp to_inspected(value) do
-    value
-    |> Inspect.Algebra.to_doc(%Inspect.Opts{})
-    |> Inspect.Algebra.format(50)
-    |> Enum.join("")
+    inspect(value, pretty: true, width: 50)
   end
 end
