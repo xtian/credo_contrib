@@ -4,7 +4,9 @@
 
 * Require credo ~> 1.7 and Elixir ~> 1.18
 * Add Check.CallbackOrder
+* Add Check.CaseNilFallback
 * Add Check.CaseOnNilBinding
+* Add Check.EctoKeywordWhere
 * Add Check.MultilineCallbackReturn
 * Add Check.MultilineCaseSubject
 * Add Check.MultilineKeywordBlock
