@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+* Add Check.EctoPinnedLiteral
+
 ## 0.3.0
 
 * Require credo ~> 1.7 and Elixir ~> 1.18

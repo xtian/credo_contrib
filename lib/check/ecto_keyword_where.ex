@@ -19,136 +19,34 @@ defmodule CredoContrib.Check.EctoKeywordWhere do
       """
     ]
 
+  alias CredoContrib.EctoQuery
+
   @query_functions [:where, :or_where, :having, :or_having]
 
   @doc false
   @impl Credo.Check
   def run(%SourceFile{} = source_file, params) do
     issue_meta = IssueMeta.for(source_file, params)
-    state = walk(SourceFile.ast(source_file), new_state(issue_meta))
-    Enum.reverse(state.issues)
+
+    source_file
+    |> SourceFile.ast()
+    |> EctoQuery.reduce_calls(@query_functions, [], &check_query_call(&1, &2, &3, &4, issue_meta))
+    |> Enum.reverse()
   end
 
-  defp new_state(issue_meta) do
-    %{
-      aliases: MapSet.new([[:Ecto, :Query]]),
-      imported: MapSet.new(),
-      issue_meta: issue_meta,
-      issues: []
-    }
-  end
-
-  defp walk({:defmodule, _meta, [_alias, [do: body]]}, state) do
-    module_state = walk(body, new_state(state.issue_meta))
-    %{state | issues: module_state.issues ++ state.issues}
-  end
-
-  defp walk({:import, _meta, [{:__aliases__, _, [:Ecto, :Query]} | opts]}, state) do
-    %{state | imported: apply_import_opts(state.imported, opts)}
-  end
-
-  defp walk({:use, _meta, [{:__aliases__, _, [:Ecto, :Query]} | _opts]}, state) do
-    %{state | imported: MapSet.union(state.imported, MapSet.new(@query_functions))}
-  end
-
-  defp walk({:alias, _meta, [{:__aliases__, _, [:Ecto, :Query]} | opts]}, state) do
-    alias_parts =
-      case opts do
-        [[as: {:__aliases__, _, parts}]] -> parts
-        _ -> [:Query]
-      end
-
-    %{state | aliases: MapSet.put(state.aliases, alias_parts)}
-  end
-
-  defp walk(
-         {:alias, _meta, [{{:., _, [{:__aliases__, _, [:Ecto]}, :{}]}, _, sub_aliases}]},
-         state
-       ) do
-    if Enum.any?(sub_aliases, &match?({:__aliases__, _, [:Query]}, &1)) do
-      %{state | aliases: MapSet.put(state.aliases, [:Query])}
-    else
-      state
-    end
-  end
-
-  defp walk({:__block__, _meta, statements}, state) when is_list(statements) do
-    Enum.reduce(statements, state, &walk/2)
-  end
-
-  defp walk({form, meta, args} = node, state) when is_list(args) do
-    state = maybe_add_issue(node, form, meta, args, state)
-    Enum.reduce(args, state, &walk/2)
-  end
-
-  defp walk({left, right}, state) do
-    state = walk(left, state)
-    walk(right, state)
-  end
-
-  defp walk(list, state) when is_list(list) do
-    Enum.reduce(list, state, &walk/2)
-  end
-
-  defp walk(_other, state) do
-    state
-  end
-
-  defp apply_import_opts(imported, [opts]) when is_list(opts) do
-    cond do
-      only = Keyword.get(opts, :only) ->
-        selected = for {fun, arity} <- only, fun in @query_functions and arity in [2, 3], do: fun
-        MapSet.union(imported, MapSet.new(selected))
-
-      except = Keyword.get(opts, :except) ->
-        excluded =
-          for {fun, arity} <- except, fun in @query_functions and arity in [2, 3], do: fun
-
-        MapSet.union(imported, MapSet.new(@query_functions -- excluded))
-
-      true ->
-        MapSet.union(imported, MapSet.new(@query_functions))
-    end
-  end
-
-  defp apply_import_opts(imported, _opts) do
-    MapSet.union(imported, MapSet.new(@query_functions))
-  end
-
-  defp maybe_add_issue(_node, fun, meta, args, state) when is_atom(fun) do
-    if MapSet.member?(state.imported, fun) do
-      check_query_call(fun, meta, args, state)
-    else
-      state
-    end
-  end
-
-  defp maybe_add_issue(_node, {:., _, [{:__aliases__, _, mod_parts}, fun]}, meta, args, state)
-       when fun in @query_functions do
-    if MapSet.member?(state.aliases, mod_parts) do
-      check_query_call(fun, meta, args, state)
-    else
-      state
-    end
-  end
-
-  defp maybe_add_issue(_node, _form, _meta, _args, state) do
-    state
-  end
-
-  defp check_query_call(fun, meta, args, state) do
+  defp check_query_call(fun, meta, args, issues, issue_meta) do
     if simple_binding_equality?(args) do
       issue =
-        format_issue(state.issue_meta,
+        format_issue(issue_meta,
           line_no: meta[:line],
           message:
             "Use keyword-list `#{fun}(field: value)` instead of explicit binding equality.",
           trigger: Atom.to_string(fun)
         )
 
-      %{state | issues: [issue | state.issues]}
+      {:cont, [issue | issues]}
     else
-      state
+      {:cont, issues}
     end
   end
 

@@ -175,6 +175,26 @@ User
 
 ---
 
+#### `CredoContrib.Check.EctoPinnedLiteral`
+
+Disallows pinning literal values with `^` in Ecto queries, where they can be used directly
+
+```elixir
+## GOOD
+
+User
+|> where(role: :admin)
+|> where([u], u.age > 18)
+
+## BAD
+
+User
+|> where(role: ^:admin)
+|> where([u], u.age > ^18)
+```
+
+---
+
 #### `CredoContrib.Check.EmptyDocString`
 
 Disallows `@doc` strings that do not contain any text.
